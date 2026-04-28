@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo Culture Store | NCT Merchandise</title>
+    <style>
+        :root {
+            --nct-green: #ccff00; /* Neo Pearl Champagne */
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-light: #ffffff;
+            --text-gray: #b3b3b3;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            margin: 0;
+            padding-bottom: 50px;
+        }
+
+        /* Header & Nav */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--nct-green);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            color: var(--nct-green);
+        }
+
+        .unit-filter {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--nct-green);
+            color: var(--nct-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--nct-green);
+            color: black;
+        }
+
+        /* Grid Produk */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        /* Card Produk */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.2);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 250px;
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            border-bottom: 1px solid #333;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .unit-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--nct-green);
+            font-weight: bold;
+        }
+
+        .card-title {
+            margin: 10px 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .btn-add {
+            width: 100%;
+            background: var(--nct-green);
+            color: black;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-add:hover {
+            background: #b3e600;
+        }
+
+        /* Toast Notification */
+        #notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--nct-green);
+            color: black;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>NEO CITY STORE</h1>
+    <div class="unit-filter">
+        <button class="filter-btn active">ALL</button>
+        <button class="filter-btn">NCT 127</button>
+        <button class="filter-btn">NCT DREAM</button>
+        <button class="filter-btn">WayV</button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <div class="card-img">NEOBONG VER. 2 (IMG)</div>
+        <div class="card-content">
+            <span class="unit-tag">Official Fanlight</span>
+            <div class="card-title">NCT Official Lightstick</div>
+            <span class="price">Rp 850.000</span>
+            <button class="btn-add" onclick="order('Leatstick')">ADD TO CART</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">NCT DREAM ALBUM (IMG)</div>
+        <div class="card-content">
+            <span class="unit-tag">NCT DREAM</span>
+            <div class="card-title">ISTJ - Photobook Ver.</div>
+            <span class="price">Rp 315.000</span>
+            <button class="btn-add" onclick="order('Album ISTJ')">ADD TO CART</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">WAYV HOODIE (IMG)</div>
+        <div class="card-content">
+            <span class="unit-tag">WayV</span>
+            <div class="card-title">On My Youth Hoodie</div>
+            <span class="price">Rp 650.000</span>
+            <button class="btn-add" onclick="order('WayV Hoodie')">ADD TO CART</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">NCT 127 KEYRING (IMG)</div>
+        <div class="card-content">
+            <span class="unit-tag">NCT 127</span>
+            <div class="card-title">Fact Check Keyring</div>
+            <span class="price">Rp 175.000</span>
+            <button class="btn-add" onclick="order('Keyring')">ADD TO CART</button>
+        </div>
+    </div>
+</div>
+
+<div id="notification">Item ditambahkan ke Neo-Cart! ✅</div>
+
+<script>
+    function order(name) {
+        const notify = document.getElementById('notification');
+        notify.innerText = name + " berhasil masuk keranjang! ✅";
+        notify.style.display = 'block';
+        
+        setTimeout(() => {
+            notify.style.display = 'none';
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
